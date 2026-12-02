@@ -30,6 +30,72 @@ export interface ChallengerPlayer {
   updatedAt: string;
 }
 
+function Bone({ className = "" }: { className?: string }) {
+  return (
+    <div className={`animate-pulse rounded bg-slate-700/40 ${className}`} />
+  );
+}
+
+const REGION_COUNT = 10;
+const ROW_COUNT = 11;
+
+function LeaderboardSkeleton() {
+  return (
+    <div
+      className="mx-auto w-full max-w-5xl"
+      aria-busy="true"
+      aria-label="Loading leaderboard"
+    >
+      {/* Region tabs */}
+      <div className="flex items-center justify-between border-b border-slate-600/60 bg-[#121624] px-8 py-6">
+        {Array.from({ length: REGION_COUNT }).map((_, i) => (
+          <Bone key={i} className="h-6 w-10" />
+        ))}
+      </div>
+
+      {/* Top 3 podium */}
+      <div className="grid grid-cols-1 gap-6 bg-[#1e1e2e] p-6 md:grid-cols-3">
+        {Array.from({ length: 3 }).map((_, i) => (
+          <div
+            key={i}
+            className="flex h-[206px] flex-col items-center justify-center gap-3 rounded-2xl bg-black/60 p-4"
+          >
+            <Bone className="h-8 w-8 rounded-full" /> {/* crown / medal */}
+            <Bone className="h-8 w-16" /> {/* 1st / 2nd / 3rd */}
+            <Bone className="h-5 w-36" /> {/* name#tag */}
+            <Bone className="h-4 w-20" /> {/* WR */}
+            <Bone className="h-6 w-28" /> {/* LP */}
+          </div>
+        ))}
+      </div>
+
+      {/* Pagination */}
+      <div className="flex items-center justify-center gap-3 bg-[#121624] py-4">
+        <Bone className="h-8 w-20" /> {/* Previous */}
+        <Bone className="h-5 w-24" /> {/* 1 2 3 ... 20 */}
+        <Bone className="h-8 w-14" /> {/* Next */}
+      </div>
+
+      {/* Player rows */}
+      <div className="bg-[#1e1e2e]">
+        {Array.from({ length: ROW_COUNT }).map((_, i) => (
+          <div
+            key={i}
+            className="grid h-[73px] grid-cols-[1fr_auto_1.5fr_6rem_6rem_1fr] items-center gap-4 border-b border-slate-700/60 px-6"
+          >
+            <span /> {/* left spacer, matches the offset before the icon */}
+            <Bone className="h-12 w-12" /> {/* summoner icon */}
+            <Bone className="h-5 w-48 max-w-full" /> {/* name#tag */}
+            <Bone className="h-4 w-full" /> {/* W / L */}
+            <Bone className="h-4 w-full" /> {/* WR */}
+            <Bone className="ml-auto h-4 w-16" /> {/* LP */}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const LeaderboardPage = () => {
   const [players, setPlayers] = useState<ChallengerPlayer[]>([]);
   const [loading, setLoading] = useState(true);
@@ -92,11 +158,7 @@ const LeaderboardPage = () => {
   const totalPages = Math.ceil(remainingPlayers.length / playersPerPage);
 
   if (loading) {
-    return (
-      <div className="text-white max-w-5xl h-full my-5 container mx-auto flex items-center justify-center">
-        <div className="text-xl">Loading leaderboard...</div>
-      </div>
-    );
+    return <LeaderboardSkeleton />;
   }
 
   if (error) {

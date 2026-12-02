@@ -1,4 +1,4 @@
-# BetterSoL
+# Search of Legends
 
 <p align="center">
   <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
@@ -8,18 +8,18 @@
 </p>
 
 <p align="center">
-  <strong>BetterSoL</strong> · <em>Understand the meta. Improve your climb.</em>
+  <strong>Search of Legends</strong> · <em>Understand the meta. Improve your climb.</em>
 </p>
 
 ## 1. Header & Title
 
-BetterSoL (branded as SoL.gg) is a League of Legends performance and meta-analysis platform built for players who want to learn faster, understand trends, and improve their decisions in-game.
+Search of Legends (branded as SoL) is a League of Legends performance and meta-analysis platform built for players who want to learn faster, understand trends, and improve their decisions in-game.
 
 ## 2. Description & Why
 
-BetterSoL helps players go beyond raw win/loss stats by combining Riot Games data with a clean, actionable analytics experience. Users can search for a summoner by Riot ID, review match history and recent performance, break down champion trends by role, and monitor high-elo leaderboards across Challenger, Grandmaster, and Master tiers.
+Search of Legends helps players go beyond raw win/loss stats by combining Riot Games data with a clean, actionable analytics experience. Users can search for a summoner by Riot ID, review match history and recent performance, break down champion trends by role, and monitor high-elo leaderboards across Challenger, Grandmaster, and Master tiers.
 
-The goal is simple: make player improvement more accessible. Whether someone is trying to optimize their champion pool, understand current patch trends, or study better macro and micro habits, BetterSoL is designed to turn data into practical insight.
+The goal is simple: make player improvement more accessible. Whether someone is trying to optimize their champion pool, understand current patch trends, or study better macro and micro habits, Search of Legends is designed to turn data into practical insight.
 
 This project is for:
 
@@ -31,7 +31,7 @@ This project is for:
 ## 3. Visuals / Demo
 
    <p align="center">
-     <img src="assets/SoL-Demo.gif" alt="BetterSoL demo" width="100%" />
+     <img src="assets/SoL-Demo.gif" alt="Search-of-Legends demo" width="100%" />
    </p>
 
 ## 4. Tech Stack
@@ -60,8 +60,8 @@ Before running locally, make sure you have the following installed:
 
 ```bash
 # Clone the repo
-git clone https://github.com/MilanGigic/BetterSoL.git
-cd BetterSoL
+git clone https://github.com/MilanGigic/Search-of-Legends.git
+cd Search-of-Legends
 
 # Install dependencies
 npm install
