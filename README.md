@@ -11,6 +11,8 @@
   <strong>Search of Legends</strong> · <em>Understand the meta. Improve your climb.</em>
 </p>
 
+**Live demo:** https://search-of-legends.vercel.app/
+
 ## 1. Header & Title
 
 Search of Legends (branded as SoL) is a League of Legends performance and meta-analysis platform built for players who want to learn faster, understand trends, and improve their decisions in-game.
@@ -31,20 +33,20 @@ This project is for:
 ## 3. Visuals / Demo
 
    <p align="center">
-     <img src="assets/SoL-Demo.gif" alt="Search-of-Legends demo" width="100%" />
+     <img src="assets/SoL-Demo.gif" alt="Search of Legends demo" width="100%" />
    </p>
 
 ## 4. Tech Stack
 
-| Category            | Stack                                                                     |
-| ------------------- | ------------------------------------------------------------------------- |
-| Frontend            | Next.js                                                                   |
-| Language            | TypeScript                                                                |
-| Styling             | CSS Modules, Tailwind-style utility patterns, or custom component styling |
-| Data Source         | Riot Games API                                                            |
-| Backend / API Layer | Next.js server routes or API integration layer                            |
-| Data Storage        | Match and player data persistence layer (to be expanded)                  |
-| Deployment          | Vercel or similar Node hosting platform                                   |
+| Category            | Stack                                    |
+| ------------------- | ---------------------------------------- |
+| Frontend            | Next.js                                  |
+| Language            | TypeScript                               |
+| Styling             | TailwindCSS, TanStack Table              |
+| Data Source         | Riot Games API                           |
+| Backend / API Layer | Next.js server routes, Redis with BullMQ |
+| Data Storage        | PostgreSQL with Drizzle                  |
+| Deployment          | Vercel                                   |
 
 ## 5. Getting Started
 
@@ -94,7 +96,7 @@ http://localhost:3000
 ### Search for a summoner
 
 ```ts
-const riotId = "PlayerName#NA1";
+const riotId = "Extychhh#EUNE";
 const profileUrl = `/summoner/${encodeURIComponent(riotId)}`;
 ```
 
